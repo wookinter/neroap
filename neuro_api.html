@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뉴로에이피 (Neuro API) | 기억력·혈행 개선 동시 케어</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f5fa',
+              100: '#e1ebf5',
+              600: '#1d4ed8',
+              800: '#12305c',
+              900: '#0b1f3f',
+              950: '#07142b',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 뇌 모양 필라멘트 발광 애니메이션 */
+    @keyframes filamentGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.45));
+        opacity: 0.95;
+      }
+      50% {
+        filter: drop-shadow(0 0 14px rgba(252, 211, 77, 1)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.7));
+        opacity: 1;
+      }
+    }
+    .brain-glow {
+      animation: filamentGlow 3.2s ease-in-out infinite;
+    }
+
+    /* 케이블 에너지 흐름 애니메이션 */
+    @keyframes cablePulse {
+      from { stroke-dashoffset: 60; }
+      to { stroke-dashoffset: 0; }
+    }
+    .cable-flow {
+      stroke-dasharray: 10 14;
+      animation: cablePulse 2.4s linear infinite;
+    }
+
+    /* 스크롤바 숨김 (모바일 필터 칩) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-navy-900">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-lg font-extrabold tracking-tight text-navy-900">뉴로에이피</span>
+          <span class="block text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Neuro API · NCA</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#science" class="hover:text-navy-900 transition-colors">핵심 기술</a>
+        <a href="#ingredients" class="hover:text-navy-900 transition-colors">원료 소개</a>
+        <a href="#why-pharmacy" class="hover:text-navy-900 transition-colors">왜 약국 전용인가요?</a>
+        <a href="#pharmacy-finder" class="hover:text-navy-900 transition-colors">취급 약국 찾기</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-2">
+        <a href="#pharmacy-finder" class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition-all">
+          <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          취급 약국 찾기
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-navy-50/70 via-sky-50/40 to-white pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Decorative Soft Glows -->
+    <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 bg-gold-300/15 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-96 h-96 bg-sky-300/20 rounded-full blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <!-- Left: Copy -->
+      <div class="lg:col-span-6 text-center lg:text-left">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-sm text-xs sm:text-sm font-bold text-navy-900 mb-5">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          기억력 개선 · 혈행 개선 동시 케어
+        </span>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-navy-950 leading-[1.28] tracking-tight mb-5">
+          하루의 스위치를 켜는 시간,<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-navy-900 to-sky-600">뉴로에이피</span>로 환하게 밝히세요
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+          <strong class="text-navy-900 font-semibold">KIST 천연물연구소 10여 년 연구 기반</strong> 특허물질 API복합추출분말 함유.
+          맑고 활기찬 일상을 위해 매일 챙기는 두뇌 건강 루틴을 시작하세요.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+          <a href="#pharmacy-finder" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-navy-900/15 transition-all hover:-translate-y-0.5">
+            <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            내 주변 뉴로에이피 취급 약국 찾기
+          </a>
+          <a href="#science" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy-900 font-bold px-6 py-4 rounded-2xl border border-slate-200 transition-all">
+            제품 자세히 보기
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12l7 7 7-7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Quick Trust Bar -->
+        <div class="mt-8 pt-6 border-t border-slate-200/70 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            특허물질 API복합추출분말
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            건강기능식품
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            약국 전용 1:1 상담 제품
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Brain Filament Lightbulb + Neuro API Bottle SVG Visual -->
+      <div class="lg:col-span-6 flex justify-center">
+        <div class="relative w-full max-w-md sm:max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-sky-900/5 border border-sky-100">
+          <div class="absolute top-4 right-4 bg-gold-50 border border-gold-200 text-gold-600 text-[11px] font-bold px-3 py-1 rounded-full">
+            비주얼 콘셉트
+          </div>
+
+          <svg viewBox="0 0 460 320" class="w-full h-auto" role="img" aria-label="뇌 모양 필라멘트가 빛나는 전구와 케이블로 연결된 뉴로에이피 제품 패키지">
+            <defs>
+              <radialGradient id="bulbAura" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.7" />
+                <stop offset="55%" stop-color="#fef3c7" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#fffbeb" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.5" />
+              </linearGradient>
+              <linearGradient id="bottleBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#eef2f6" />
+                <stop offset="28%" stop-color="#ffffff" />
+                <stop offset="72%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <linearGradient id="baseMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="40%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#64748b" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="230" cy="278" rx="170" ry="14" fill="#cbd5e1" opacity="0.35" />
+
+            <!-- Connecting Cable (Base) -->
+            <path d="M 122 230 C 122 288, 255 292, 275 180 C 284 130, 305 110, 330 110" fill="none" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round" />
+            <!-- Connecting Cable (Glowing Energy Flow) -->
+            <path class="cable-flow" d="M 122 230 C 122 288, 255 292, 275 180 C 284 130, 305 110, 330 110" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Bulb Warm Aura -->
+            <circle cx="122" cy="118" r="95" fill="url(#bulbAura)" />
+
+            <!-- Lightbulb Glass -->
+            <path d="M 122 42 C 78 42, 50 75, 50 114 C 50 144, 68 164, 82 178 C 89 185, 93 192, 94 200 L 150 200 C 151 192, 155 185, 162 178 C 176 164, 194 144, 194 114 C 194 75, 166 42, 122 42 Z"
+                  fill="url(#glassGrad)" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- Glass Reflection -->
+            <path d="M 74 96 C 72 78, 86 60, 104 56" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+
+            <!-- Filament Support Wires -->
+            <path d="M 108 200 L 106 150 M 136 200 L 138 150" stroke="#94a3b8" stroke-width="2" fill="none" />
+
+            <!-- Glowing Brain-Shaped Filament -->
+            <g class="brain-glow" transform="translate(80, 74) scale(0.92)">
+              <path d="M 45 20 C 32 10, 12 18, 12 36 C 4 44, 8 62, 22 66 C 24 76, 36 80, 44 74 C 46 72, 46 24, 45 20 Z"
+                    fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 47 20 C 60 10, 80 18, 80 36 C 88 44, 84 62, 70 66 C 68 76, 56 80, 48 74 C 46 72, 46 24, 47 20 Z"
+                    fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Inner Brain Convolutions -->
+              <path d="M 22 32 C 30 30, 34 38, 28 46 C 22 50, 30 58, 38 56" fill="none" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M 70 32 C 62 30, 58 38, 64 46 C 70 50, 62 58, 54 56" fill="none" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M 28 24 C 36 22, 40 30, 36 36" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
+              <path d="M 64 24 C 56 22, 52 30, 56 36" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Bulb Screw Base -->
+            <rect x="94" y="200" width="56" height="8" rx="3" fill="url(#baseMetal)" />
+            <rect x="96" y="209" width="52" height="7" rx="3" fill="url(#baseMetal)" />
+            <rect x="98" y="217" width="48" height="7" rx="3" fill="url(#baseMetal)" />
+            <path d="M 106 224 L 138 224 L 130 233 L 114 233 Z" fill="#475569" />
+
+            <!-- Minimalist White Supplement Bottle (뉴로에이피) -->
+            <g transform="translate(292, 66)">
+              <!-- Cap -->
+              <rect x="10" y="0" width="106" height="16" rx="5" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+              <!-- Bottle Body -->
+              <rect x="4" y="14" width="118" height="196" rx="14" fill="url(#bottleBody)" stroke="#cbd5e1" stroke-width="1.2" />
+              <!-- Top Brand Tag -->
+              <text x="104" y="38" text-anchor="end" font-size="10" font-weight="800" fill="#0b1f3f" letter-spacing="0.5">NCA</text>
+              <!-- Product Title -->
+              <text x="20" y="76" font-size="20" font-weight="800" fill="#0b1f3f">뉴로에이피</text>
+              <text x="20" y="92" font-size="8.5" font-weight="600" fill="#0284c7">NEURO API</text>
+              <!-- Mock Label Lines -->
+              <rect x="20" y="106" width="84" height="3.5" rx="1.5" fill="#cbd5e1" />
+              <rect x="20" y="114" width="68" height="3.5" rx="1.5" fill="#cbd5e1" />
+              <rect x="20" y="122" width="76" height="3.5" rx="1.5" fill="#e2e8f0" />
+
+              <!-- Head/Brain Silhouette Icon on Bottle -->
+              <g transform="translate(66, 134) scale(0.8)">
+                <path d="M 38 6 C 22 6, 10 18, 10 34 C 10 43, 14 51, 20 56 L 20 68 L 46 68 L 46 58 C 54 56, 58 50, 58 42 C 58 39, 57 36, 56 34 C 58 18, 52 6, 38 6 Z"
+                      fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5" />
+                <circle cx="34" cy="26" r="10" fill="none" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="2 2" />
+              </g>
+
+              <!-- Bottom Functional Tags -->
+              <text x="20" y="186" font-size="8" font-weight="700" fill="#0369a1">은행잎추출물</text>
+              <text x="20" y="197" font-size="7.5" font-weight="600" fill="#64748b">비타민 B1 · B2 · B6</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CORE SCIENCE & PATENT ===================== -->
+  <section id="science" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-extrabold tracking-widest text-sky-600 uppercase mb-2">Core Science &amp; Patent</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight mb-3">
+          특허물질 API복합추출분말
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          오랜 연구 끝에 찾아낸 5가지 식물 원료의 최적 배합비율을 담았습니다.
+        </p>
+      </div>
+
+      <!-- KIST Highlight Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-7 sm:p-10 mb-14 shadow-xl shadow-navy-900/10">
+        <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 bg-sky-400/20 rounded-full blur-3xl"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+          <div class="shrink-0">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 flex flex-col items-center justify-center text-center">
+              <span class="text-gold-400 text-xl sm:text-2xl font-extrabold leading-none">10+</span>
+              <span class="text-[10px] sm:text-xs font-semibold text-sky-100 mt-1">Years R&amp;D</span>
+            </div>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-gold-300 text-xs font-bold mb-3">
+              원료 연구 배경
+            </div>
+            <p class="text-base sm:text-lg lg:text-xl font-medium leading-relaxed text-slate-100">
+              <strong class="text-white font-bold">한국과학기술연구원(KIST) 천연물연구소</strong>와 10여 년 동안 세포 건강의 키(Key)인
+              <strong class="text-gold-300 font-bold">오토파지 활성화</strong>를 시킬 수 있는 물질에 대한 연구를 한 끝에
+              최적의 배합비율로 조성한 특허물질입니다.
+            </p>
+            <p class="text-xs text-slate-300/90 mt-3">
+              ※ 위 내용은 제품 자체가 아닌 핵심 원료(API복합추출분말)에 대한 연구 배경 설명입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Ingredients Grid -->
+      <div id="ingredients" class="scroll-mt-24">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <!-- 1. 용안육 -->
+          <div class="group bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-100 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-900/5 transition-all text-center">
+            <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-lg group-hover:scale-105 transition-transform">
+              01
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-1">용안육</h3>
+            <p class="text-xs text-slate-500">Longan Aril</p>
+          </div>
+
+          <!-- 2. 고본 -->
+          <div class="group bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-100 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-900/5 transition-all text-center">
+            <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg group-hover:scale-105 transition-transform">
+              02
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-1">고본</h3>
+            <p class="text-xs text-slate-500">Ligusticum</p>
+          </div>
+
+          <!-- 3. 원지 -->
+          <div class="group bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-100 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-900/5 transition-all text-center">
+            <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg group-hover:scale-105 transition-transform">
+              03
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-1">원지</h3>
+            <p class="text-xs text-slate-500">Polygala Root</p>
+          </div>
+
+          <!-- 4. 당귀 -->
+          <div class="group bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-100 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-900/5 transition-all text-center">
+            <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-lg group-hover:scale-105 transition-transform">
+              04
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-1">당귀</h3>
+            <p class="text-xs text-slate-500">Angelica Root</p>
+          </div>
+
+          <!-- 5. 석창포 -->
+          <div class="group col-span-2 sm:col-span-1 bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-100 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-900/5 transition-all text-center">
+            <div class="w-14 h-14 mx-auto mb-3.5 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-extrabold text-lg group-hover:scale-105 transition-transform">
+              05
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-1">석창포</h3>
+            <p class="text-xs text-slate-500">Acorus Gramineus</p>
+          </div>
+        </div>
+
+        <!-- Functional Ingredient Pills -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <span class="text-xs font-bold text-slate-400 mr-1">주요 기능성 원료:</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-navy-900 text-xs sm:text-sm font-bold">
+            은행잎추출물
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-navy-900 text-xs sm:text-sm font-bold">
+            비타민 B1
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-navy-900 text-xs sm:text-sm font-bold">
+            비타민 B2
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-navy-900 text-xs sm:text-sm font-bold">
+            비타민 B6
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-navy-900 text-xs sm:text-sm font-bold">
+            비타민 E
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TARGET AUDIENCE ===================== -->
+  <section class="py-16 sm:py-24 bg-navy-50/60 border-y border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-extrabold tracking-widest text-sky-600 uppercase mb-2">Recommended For</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+          뉴로에이피, 이런 분들께 권해 드립니다
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-sm">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy-950 text-base sm:text-lg">기억력 향상을 원하시는 분</h3>
+            <p class="text-sm text-slate-500 mt-1">꾸준한 자기 관리를 통해 기억력 건강을 챙기고 싶은 분</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-sm">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy-950 text-base sm:text-lg">활기차고 맑은 하루가 필요하신 분</h3>
+            <p class="text-sm text-slate-500 mt-1">바쁜 일상 속 체계적인 두뇌 건강 루틴을 시작하고 싶은 분</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-sm">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy-950 text-base sm:text-lg">기억력과 혈행을 동시에 챙기고 싶으신 분</h3>
+            <p class="text-sm text-slate-500 mt-1">기억력 개선과 혈행 개선을 한 번에 관리하고 싶은 분</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-sm">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy-950 text-base sm:text-lg">부모님의 두뇌 건강을 챙겨드리고 싶으신 분</h3>
+            <p class="text-sm text-slate-500 mt-1">소중한 부모님을 위해 믿을 수 있는 건강기능식품을 찾는 분</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY PHARMACY ONLY ===================== -->
+  <section id="why-pharmacy" class="py-16 sm:py-24 bg-white scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <span class="inline-block text-xs font-extrabold tracking-widest text-sky-600 uppercase mb-2">Pharmacy Exclusive</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight leading-snug mb-4">
+            왜 약국에서만<br />판매할까요?
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-6">
+            뉴로에이피는 온라인 최저가 경쟁 대신, <strong class="text-navy-900">지역 약국의 전문 약사 상담</strong>을 통해 소비자의 생활 습관에 맞는 올바른 건강 관리 루틴을 제안합니다.
+          </p>
+          <a href="#pharmacy-finder" class="inline-flex items-center gap-2 text-sm font-bold text-sky-700 hover:text-navy-900 transition-colors">
+            가까운 상담 약국 확인하기
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+          <div class="rounded-3xl bg-slate-50 border border-slate-100 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-2">전문 약사 1:1 상담</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              복용 중인 제품이나 개인별 컨디션을 고려해 전문 약사와 직접 상담하고 나에게 맞는 루틴을 설계할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-sky-50/70 border border-sky-100 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-950 mb-2">NRFT 디지털 상담 지원</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              제휴 약국에서는 체계적인 영양 상담을 돕는 <strong class="text-navy-900">NRFT 디지털 상담 시스템</strong>을 통해 보다 정밀한 상담 경험을 제공합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHARMACY FINDER ===================== -->
+  <section id="pharmacy-finder" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70 scroll-mt-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block text-xs font-extrabold tracking-widest text-sky-600 uppercase mb-2">Store Locator</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight mb-3">
+          뉴로에이피 취급 약국 찾기
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          지역명이나 약국명을 검색하여 가까운 뉴로에이피 상담 약국을 확인해 보세요.
+        </p>
+        <p class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] sm:text-xs font-semibold">
+          ※ 아래 약국 목록은 기능 확인용 샘플(예시) 데이터입니다. 실제 운영 시 취급 약국 DB로 교체해 주세요.
+        </p>
+      </div>
+
+      <!-- Search & Filter Box -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 mb-6">
+        <div class="relative mb-4">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="pharmacy-search"
+            type="text"
+            placeholder="지역(예: 강남, 해운대, 수성) 또는 약국명을 입력하세요"
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 outline-none text-sm sm:text-base transition-all"
+          />
+        </div>
+
+        <!-- Region Filter Chips -->
+        <div id="region-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-region="전체" class="region-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-900 text-white transition-all">전체</button>
+          <button data-region="서울" class="region-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">서울</button>
+          <button data-region="경기/인천" class="region-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">경기/인천</button>
+          <button data-region="부산/경남" class="region-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">부산/경남</button>
+          <button data-region="대구/경북" class="region-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">대구/경북</button>
+          <button data-region="기타" class="region-chip shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">기타</button>
+        </div>
+      </div>
+
+      <!-- Result Count -->
+      <div class="flex items-center justify-between px-1 mb-3 text-sm text-slate-500">
+        <span>검색 결과 <strong id="result-count" class="text-navy-950">0</strong>곳</span>
+        <span class="text-xs">방문 전 전화로 재고 및 상담 시간을 확인해 주세요</span>
+      </div>
+
+      <!-- Pharmacy List Grid -->
+      <div id="pharmacy-list" class="grid sm:grid-cols-2 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-12 bg-white rounded-3xl border border-dashed border-slate-300">
+        <p class="text-slate-600 font-bold mb-1">일치하는 취급 약국이 없습니다.</p>
+        <p class="text-sm text-slate-400">다른 지역명이나 검색어로 다시 찾아보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-navy-950 text-slate-300 py-12 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-white/10 text-gold-400 flex items-center justify-center font-extrabold text-sm">N</span>
+            <span class="text-lg font-extrabold text-white tracking-tight">뉴로에이피 (Neuro API)</span>
+          </div>
+          <p class="text-sm text-slate-300 font-semibold">
+            주식회사 엔씨에이 (NCA) &nbsp;|&nbsp; 자연주의임상학회
+          </p>
+          <p class="text-xs text-slate-400 mt-1.5">
+            전국 제휴 약국에서 만나는 기억력·혈행 개선 동시 케어 솔루션
+          </p>
+        </div>
+
+        <div class="text-xs text-slate-400 leading-relaxed max-w-md md:text-right">
+          <p class="text-slate-200 font-semibold mb-1.5">건강기능식품 표시·광고 유의사항</p>
+          <p>
+            본 제품은 질병의 예방 및 치료를 위한 의약품이 아닌 건강기능식품입니다.
+            광고 표시 내용 및 취급 약국 목록은 추후 최종 검수 데이터로 업데이트할 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 주식회사 엔씨에이 (NCA). All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#top" class="hover:text-white transition-colors">맨 위로</a>
+          <a href="#science" class="hover:text-white transition-colors">핵심 기술</a>
+          <a href="#pharmacy-finder" class="hover:text-white transition-colors">취급 약국 찾기</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== INTERACTIVE SCRIPT ===================== -->
+  <script>
+    // 샘플 취급 약국 데이터 (실제 운영 시 DB / API 데이터로 교체)
+    const samplePharmacies = [
+      {
+        name: "행복한자연약국 (예시)",
+        region: "서울",
+        address: "서울특별시 강남구 테헤란로 123, 1층",
+        phone: "02-555-0101",
+        badges: ["NRFT 상담", "상담 가능"]
+      },
+      {
+        name: "맑은아침약국 (예시)",
+        region: "서울",
+        address: "서울특별시 중구 세종대로 45, 1층",
+        phone: "02-555-0142",
+        badges: ["상담 가능"]
+      },
+      {
+        name: "푸른솔건강약국 (예시)",
+        region: "경기/인천",
+        address: "경기도 성남시 분당구 판교역로 88, 102호",
+        phone: "031-555-0211",
+        badges: ["NRFT 상담", "상담 가능"]
+      },
+      {
+        name: "송도센트럴약국 (예시)",
+        region: "경기/인천",
+        address: "인천광역시 연수구 컨벤시아대로 160, 1층",
+        phone: "032-555-0288",
+        badges: ["상담 가능"]
+      },
+      {
+        name: "해운대바른약국 (예시)",
+        region: "부산/경남",
+        address: "부산광역시 해운대구 해운대해변로 210, 1층",
+        phone: "051-555-0319",
+        badges: ["NRFT 상담", "상담 가능"]
+      },
+      {
+        name: "수성명품약국 (예시)",
+        region: "대구/경북",
+        address: "대구광역시 수성구 달구벌대로 2400, 1층",
+        phone: "053-555-0405",
+        badges: ["상담 가능"]
+      },
+      {
+        name: "빛고을온누리약국 (예시)",
+        region: "기타",
+        address: "광주광역시 서구 상무중앙로 77, 1층",
+        phone: "062-555-0512",
+        badges: ["NRFT 상담", "상담 가능"]
+      },
+      {
+        name: "한밭튼튼약국 (예시)",
+        region: "기타",
+        address: "대전광역시 서구 둔산로 52, 1층",
+        phone: "042-555-0623",
+        badges: ["상담 가능"]
+      }
+    ];
+
+    let activeRegion = "전체";
+    let searchQuery = "";
+
+    const listEl = document.getElementById("pharmacy-list");
+    const countEl = document.getElementById("result-count");
+    const emptyEl = document.getElementById("empty-state");
+    const searchInput = document.getElementById("pharmacy-search");
+    const regionChips = document.querySelectorAll(".region-chip");
+
+    function renderPharmacies() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = samplePharmacies.filter(item => {
+        const matchesRegion = activeRegion === "전체" || item.region === activeRegion;
+        const matchesQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.address.toLowerCase().includes(q) ||
+          item.region.toLowerCase().includes(q);
+        return matchesRegion && matchesQuery;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      listEl.innerHTML = filtered.map(item => {
+        const badgeHtml = item.badges.map(b => {
+          const isNrft = b.includes("NRFT");
+          return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+            isNrft
+              ? "bg-navy-900 text-gold-300"
+              : "bg-sky-50 text-sky-700 border border-sky-200"
+          }">${b}</span>`;
+        }).join("");
+
+        const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(item.address)}`;
+        const telHref = `tel:${item.phone}`;
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-200 transition-all flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">${item.region}</span>
+                ${badgeHtml}
+              </div>
+              <h3 class="text-lg font-extrabold text-navy-950">${item.name}</h3>
+              <p class="text-sm text-slate-600 mt-1.5 flex items-start gap-1.5">
+                <svg class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>${item.address}</span>
+              </p>
+              <p class="text-sm text-slate-500 mt-1 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>${item.phone}</span>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs sm:text-sm font-bold transition-colors">
+                지도 보기
+              </a>
+              <a href="${telHref}"
+                 class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition-colors">
+                전화 걸기
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 검색 입력 이벤트
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPharmacies();
+    });
+
+    // 지역 필터 칩 클릭 이벤트
+    regionChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeRegion = chip.dataset.region;
+        regionChips.forEach(c => {
+          c.classList.remove("bg-navy-900", "text-white");
+          c.classList.add("bg-slate-100", "text-slate-600");
+        });
+        chip.classList.remove("bg-slate-100", "text-slate-600");
+        chip.classList.add("bg-navy-900", "text-white");
+        renderPharmacies();
+      });
+    });
+
+    // 초기 렌더링
+    window.addEventListener("DOMContentLoaded", renderPharmacies);
+  </script>
+</body>
+</html>
